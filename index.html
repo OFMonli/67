@@ -3,65 +3,366 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой сайт</title>
+    <title>WebCraft — пример сайта</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            color: #333;
-            padding: 20px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-        h1 {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-        p {
-            font-size: 18px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f9fafc;
+            color: #1e1e2a;
             line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ШАПКА */
+        header {
+            background: #ffffff;
+            padding: 18px 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1e1e2a;
+        }
+        .logo span {
+            color: #3b82f6;
+        }
+
+        .nav a {
+            margin-left: 28px;
+            text-decoration: none;
+            color: #1e1e2a;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav a:hover {
+            color: #3b82f6;
+        }
+
+        .btn-outline {
+            border: 2px solid #3b82f6;
+            padding: 8px 20px;
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            color: #3b82f6;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: #3b82f6;
+            color: #fff;
+        }
+
+        /* ГЕРОЙ */
+        .hero {
+            padding: 80px 0 60px;
+            background: linear-gradient(145deg, #ffffff 0%, #f2f6ff 100%);
+            border-radius: 0 0 40px 40px;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1 1 300px;
+        }
+
+        .hero-text h1 {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.2;
             margin-bottom: 20px;
         }
-        .btn {
-            display: inline-block;
-            background: #0077ff;
-            color: white;
-            padding: 12px 30px;
-            border-radius: 30px;
+
+        .hero-text h1 span {
+            color: #3b82f6;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: #4b4b5a;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 40px;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.2s;
+            box-shadow: 0 8px 24px rgba(59,130,246,0.25);
         }
-        .btn:hover {
-            background: #005fcc;
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
         }
-        .footer {
-            margin-top: 30px;
-            font-size: 14px;
-            color: #888;
+
+        .hero-image {
+            flex: 1 1 300px;
             text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+        }
+
+        .hero-image .placeholder {
+            background: #dbeafe;
+            padding: 60px 20px;
+            border-radius: 24px;
+            font-size: 18px;
+            color: #1e4f8a;
+            font-weight: 500;
+        }
+
+        /* УСЛУГИ */
+        .services {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 34px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #5a5a6e;
+            font-size: 18px;
+            margin-bottom: 48px;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 36px 28px;
+            flex: 1 1 240px;
+            max-width: 300px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.04);
+            transition: 0.25s;
+            border: 1px solid #f0f2f8;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #4b4b5a;
+            font-size: 16px;
+        }
+
+        .card .emoji {
+            font-size: 36px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* ОТЗЫВЫ */
+        .reviews {
+            background: #ffffff;
+            padding: 80px 0;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .review-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .review {
+            background: #f9fafc;
+            padding: 28px 24px;
+            border-radius: 20px;
+            flex: 1 1 240px;
+            max-width: 320px;
+            border-left: 5px solid #3b82f6;
+        }
+
+        .review p {
+            font-style: italic;
+            color: #2a2a3a;
+        }
+
+        .review .name {
+            margin-top: 16px;
+            font-weight: 600;
+            color: #1e1e2a;
+        }
+
+        /* ПОДВАЛ */
+        footer {
+            background: #1e1e2a;
+            color: #c8c8d4;
+            padding: 40px 0;
+            border-radius: 40px 40px 0 0;
+            margin-top: 20px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-inner a {
+            color: #c8c8d4;
+            text-decoration: none;
+            margin-left: 24px;
+        }
+        .footer-inner a:hover {
+            color: #fff;
+        }
+
+        .copy {
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .nav a {
+                margin-left: 14px;
+                font-size: 14px;
+            }
+            .hero-text h1 {
+                font-size: 30px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Привет, я создаю сайты</h1>
-        <p>Могу сделать для вас простой и красивый сайт-визитку. Быстро, дёшево, без лишней головной боли.</p>
-        <p>👉 Напишите мне — обсудим детали за 5 минут.</p>
-        <a href="#" class="btn">Написать в Telegram</a>
-        <div class="footer">
-            Сделано за 1 день · Бесплатный хостинг на GitHub
+
+<header>
+    <div class="container header-inner">
+        <div class="logo">Web<span>Craft</span></div>
+        <div class="nav">
+            <a href="#">Услуги</a>
+            <a href="#">Портфолио</a>
+            <a href="#">Отзывы</a>
+            <a href="#" class="btn-outline">Связаться</a>
         </div>
     </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <h1>Создаю сайты, <br><span>которые работают</span></h1>
+            <p>Современный дизайн, адаптация под телефон, загрузка за 1–2 дня. Дёшево и без лишней головной боли.</p>
+            <a href="#" class="btn-primary">Заказать сайт</a>
+        </div>
+        <div class="hero-image">
+            <div class="placeholder">
+                📱 Здесь может быть ваше изображение
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services">
+    <div class="container">
+        <h2 class="section-title">Что я делаю</h2>
+        <p class="section-sub">Под ключ, без скрытых платежей и сложных договоров</p>
+        <div class="cards">
+            <div class="card">
+                <span class="emoji">📄</span>
+                <h3>Лендинг</h3>
+                <p>Одностраничный сайт для товара, услуги или мероприятия. Быстро и результативно.</p>
+            </div>
+            <div class="card">
+                <span class="emoji">🏢</span>
+                <h3>Сайт-визитка</h3>
+                <p>Для компаний, специалистов и небольших проектов. Всё, что нужно для старта.</p>
+            </div>
+            <div class="card">
+                <span class="emoji">🛒</span>
+                <h3>Каталог товаров</h3>
+                <p>Список товаров с ценами, фильтрами и удобной навигацией. Без корзины — просто и понятно.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="reviews">
+    <div class="container">
+        <h2 class="section-title">Отзывы</h2>
+        <p class="section-sub">Реальные люди, реальные результаты</p>
+        <div class="review-grid">
+            <div class="review">
+                <p>«Сделал сайт для моей кофейни. Всё как я просил — спокойно, без нервов. Клиенты уже звонят.»</p>
+                <div class="name">— Анна, владелица кофейни</div>
+            </div>
+            <div class="review">
+                <p>«Заказывал лендинг для своей услуги. Сайт вышел красивым и загружается моментально. Рекомендую.»</p>
+                <div class="name">— Дмитрий, фотограф</div>
+            </div>
+            <div class="review">
+                <p>«Попросил сделать визитку без сложностей — получилось именно то, что нужно. Спасибо!»</p>
+                <div class="name">— Екатерина, дизайнер</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-inner">
+        <span class="copy">© 2026 WebCraft. Всегда на связи.</span>
+        <span>
+            <a href="#">Telegram</a>
+            <a href="#">WhatsApp</a>
+            <a href="#">Почта</a>
+        </span>
+    </div>
+</footer>
+
 </body>
 </html>
